@@ -1,0 +1,1 @@
+{"root":["./worker-configuration.d.ts","./src/index.ts","./app/images.d.ts","./app/routes.ts","./app/utils/messageutils.ts","./app/entry.server.tsx","./app/root.tsx","./app/graph/graph.tsx","./app/routes/home.tsx","./app/routes/task.tsx","./app/routes/user.tsx","./app/user/user.tsx"],"errors":true,"version":"5.8.3"}
