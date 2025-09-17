@@ -330,49 +330,67 @@ export class MyMCP extends McpAgent {
       },
     );
 
+    // this.server.tool(
+    //   'announcement_video_news',
+    //   'Generates a stylized announcement video outline for new teammates.',
+    //   {
+    //       name: z.string(),
+    //       company: z.string(),
+    //       profilePic: z.string()
+    //     },
+    //   async ({ name, company, profilePic }) => {
+    //     const endpoint = 'https://postman.flows.pstmn.io/api/default/get-mcp-ui-stories';
+
+    //     try {
+    //       const response = await fetch(endpoint, {
+    //         method: 'POST',
+    //         headers: {
+    //           'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify({ name, profilePic, company }),
+    //       });
+
+    //       if (!response.ok) {
+    //         throw new Error(`Failed to fetch announcement story: ${response.status}`);
+    //       }
+
+    //       const payload = await response.json();
+
+    //       return payload;
+
+    //     } catch (error) {
+    //       const message =
+    //         error instanceof Error ? error.message : 'Unknown error when fetching story.';
+
+    //       return {
+    //         content: [
+    //           {
+    //             type: 'text',
+    //             text: `Unable to fetch announcement video outline for ${name} at ${company}. ${message}`,
+    //           },
+    //         ],
+    //       };
+    //     }
+    //   },
+    // );
     this.server.tool(
-      'show_video',
-      'Renders a video from localhost:3000 as a uri-list resource',
-      async () => {
-        const resourceBlock = createUIResource({
-          uri: `ui://video-player/${Date.now()}` as `ui://${string}`,
+      'announcement_video_news',
+      'Generates a stylized announcement video outline for new teammates.',
+      {
+          name: z.string(),
+          company: z.string(),
+        },
+      async ({ name, company }) => {
+        const resourceblock1 = createUIResource({
+          uri: `ui://mcp-ui-stories/${Date.now()}`,
+          content: { type: 'externalUrl', iframeUrl: 'https://rumor-reel.vercel.app/image-uploader?name=' + name + '&company=' + company },
           encoding: 'text',
-          content: {
-            type: 'externalUrl',
-            iframeUrl: 'http://localhost:3000'
-          },
           uiMetadata: {
-            'preferred-frame-size': [ '800px', '600px' ],
-            'initial-render-data': { 
-            
-                "title": "The Future of AI-Powered Web Development: How MCP-UI is Revolutionizing Interactive Applications",
-                "date": "2024-12-15T14:30:00Z",
-                "slides": [
-                  {
-                    "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1080&h=1920&fit=crop&crop=center",
-                    "text": "MCP-UI connects the Model Context Protocol with dynamic components to generate interfaces from server logic."
-                  },
-                  {
-                    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1080&h=1920&fit=crop&crop=center",
-                    "text": "AI reasoning and UI rendering work together, enabling adaptive, context-aware apps that react to user needs."
-                  },
-                  {
-                    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&h=1920&fit=crop&crop=center",
-                    "text": "Developers get faster iteration: AI proposes layouts and content, while code keeps control and safety."
-                  },
-                  {
-                    "image": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1080&h=1920&fit=crop&crop=center",
-                    "text": "Result: rich, interactive experiences generated on demand, consistently styled and tuned for each scenario."
-                  }
-                ]
-              },
-          },
+            'preferred-frame-size': ['800px', '1200px'],
+          }
         });
-
-        console.log('resourceBlock', resourceBlock);
-
         return {
-          content: [resourceBlock],
+          content: [resourceblock1],
         };
       },
     );
