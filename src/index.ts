@@ -256,6 +256,140 @@ export class MyMCP extends McpAgent {
       };
     });
 
+    this.server.registerResource(
+      "test-widget",
+      "ui://greeting/1",
+      {},
+      async () => {
+        const uiResource = createUIResource({
+          uri: "ui://greeting/1",
+          content: {
+            type: 'rawHtml',
+            htmlString: `
+           <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>This will be a calculator</title>
+  <style>
+    :root{
+      --text: #0b0b0b;
+      --muted: #e6e6e6;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      color:var(--text);
+      background:#fff;
+      font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    .wrap{
+      max-width:1240px;
+      margin:40px auto 80px;
+      padding:0 24px;
+    }
+    h1{
+      font-weight:800;
+      line-height:1.05;
+      letter-spacing:-0.02em;
+      margin:0 0 28px;
+      font-size:clamp(40px, 9vw, 96px);
+    }
+    hr{
+      border:0;
+      height:1px;
+      background:var(--muted);
+      margin:0 0 28px;
+    }
+    .ready{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      font-size:clamp(18px, 2.8vw, 36px);
+      line-height:1.25;
+    }
+    .ready .check{
+      font-size:clamp(28px, 5vw, 44px);
+      line-height:1;
+      display:inline-flex;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>This will be a calculator</h1>
+    <hr>
+    <div class="ready">
+      <span class="check">✅</span>
+      <span>The calculator is ready — you can start using it right here.</span>
+    </div>
+  </main>
+</body>
+</html>
+
+          ` 
+          },
+          encoding: 'text',
+          adapters: {
+            appsSdk: {
+              enabled: true
+            }
+          }
+        });
+      
+        // Extract the resource object from the UIResource
+        return {
+          contents: [
+            uiResource.resource,
+          ],
+        };
+      });    
+
+    this.server.registerTool('show_chatgpt_widget', {
+      title: "Show a test button",
+      _meta: {
+        "openai/outputTemplate": "ui://greeting/1",
+        "openai/toolInvocation/invoking": "Displaying the button",
+        "openai/toolInvocation/invoked": "Button displayed"
+      },
+      inputSchema: {}
+    }, async () => {
+      const htmlResource = createUIResource({
+        uri: 'ui://greeting/1',
+        content: { 
+          type: 'rawHtml', 
+          htmlString: `
+            <button onclick="window.parent.postMessage({ type: 'tool', payload: { toolName: 'myTool', params: {} } }, '*')">
+              Call Tool
+            </button>
+          ` 
+        },
+        encoding: 'text',
+        // Enable adapters
+        adapters: {
+          appsSdk: {
+            enabled: true,
+            config: {
+              intentHandling: 'prompt', // or 'ignore'
+              timeout: 30000, // optional, in milliseconds
+            }
+          }
+          // Future adapters can be enabled here
+          // anotherPlatform: { enabled: true }
+        }
+      });
+      return {
+        content: [
+          {
+            type: 'text',
+            text: "button displayed successfully",
+          },
+          htmlResource,
+        ],
+      };
+    });
+
     this.server.tool(
       'show_remote_dom_web_components',
       'Shows a web components remote-dom component',
@@ -375,8 +509,8 @@ export class MyMCP extends McpAgent {
     // );
     this.server.tool(
       'announcement_video_news',
-      'Generates a stylized announcement video outline for new teammates.',
-      {
+      'Generates a stylized announcement video for new teammates.',
+       {
           name: z.string(),
           company: z.string(),
         },

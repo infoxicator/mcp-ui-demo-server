@@ -1,1 +1,0 @@
-import{w as t}from"./with-props-fHmVJW8K.js";import{o as e}from"./chunk-D4RADZKF-B8t5_pgd.js";function m(){return[{title:"New React Router App"},{name:"description",content:"Welcome to React Router!"}]}const i=t(function(){return e.jsx("div",{children:"Welcome"})});export{i as default,m as meta};

@@ -1,8 +1,9 @@
-import { M, i } from "./assets/index-BQdGixiL.js";
+import { j, h } from "./assets/worker-entry-Bq_uuJMf.js";
 import "node:events";
 import "node:stream";
 import "cloudflare:workers";
+import "node:async_hooks";
 export {
-  M as MyMCP,
-  i as default
+  j as MyMCP,
+  h as default
 };
